@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encomendar — EMOTIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chocolate-escuro: #2b160e;
+      --chocolate-medio: #4a2518;
+      --chocolate-leite: #7c4732;
+      --caramelo: #b87a56;
+      --creme-fundo: #f7f1eb;
+      --creme-cartao: #fffdfb;
+      --texto-principal: #2b160e;
+      --texto-suave: #5e4338;
+      --borda-suave: #e4d5c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--creme-fundo);
+      color: var(--texto-principal);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    header {
+      background-color: var(--chocolate-escuro);
+      color: var(--creme-fundo);
+      padding: 18px 24px;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .marca {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f3dfd0;
+    }
+
+    .voltar {
+      color: var(--creme-fundo);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .voltar:hover {
+      color: var(--caramelo);
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .titulo-secao {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .titulo-secao h1 {
+      font-size: 2.1rem;
+      color: var(--chocolate-escuro);
+      margin-bottom: 6px;
+    }
+
+    .titulo-secao p {
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .grelha-colecao {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .cartao-chocolate {
+      background-color: var(--creme-cartao);
+      border: 2px solid var(--borda-suave);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 22px rgba(43, 22, 14, 0.05);
+    }
+
+    .cartao-chocolate:hover {
+      border-color: var(--caramelo);
+    }
+
+    /* Estado quando o utilizador clica para escolher */
+    .cartao-chocolate.selecionado {
+      background-color: #ead6c3;
+      border-color: var(--chocolate-medio);
+      box-shadow: 0 10px 24px rgba(74, 37, 24, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .foto-produto {
+      width: 100%;
+      min-height: 155px;
+      background: linear-gradient(145deg, #4a2518, #2b160e);
+      color: #f7e9de;
+      border-radius: 12px;
+      border: 2px dashed var(--caramelo);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .topo-chocolate {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .nome-chocolate {
+      font-size: 1.25rem;
+      color: var(--chocolate-escuro);
+    }
+
+    .preco-destaque {
+      background-color: var(--chocolate-medio);
+      color: #fff8f2;
+      font-weight: 700;
+      font-size: 1.02rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .emocao-tag {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--chocolate-leite);
+      margin-bottom: 8px;
+    }
+
+    .cartao-chocolate p {
+      color: var(--texto-suave);
+      font-size: 0.92rem;
+    }
+
+    .estado-escolha {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--chocolate-medio);
+    }
+
+    .zona-botao {
+      text-align: center;
+      margin-top: 36px;
+    }
+
+    .botao-encomendar {
+      background-color: var(--chocolate-medio);
+      color: #ffffff;
+      border: none;
+      padding: 15px 38px;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(43, 22, 14, 0.18);
+      transition: background-color 0.2s ease;
+    }
+
+    .botao-encomendar:hover {
+      background-color: var(--chocolate-escuro);
+    }
+
+    footer {
+      background-color: var(--chocolate-escuro);
+      color: #ead7c8;
+      text-align: center;
+      padding: 28px 24px;
+      margin-top: 56px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .grelha-colecao {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="marca">EMOTIA</div>
+      <a href="index.html" class="voltar">← Voltar à página inicial</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="titulo-secao">
+      <h1>A Nossa Coleção</h1>
+      <p>Clica nos chocolates que queres escolher para a tua encomenda.</p>
+    </div>
+
+    <div class="grelha-colecao">
+      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
+        <div class="foto-produto"><strong>Foto FELICIS</strong></div>
+        <div class="topo-chocolate">
+          <h3 class="nome-chocolate">FELICIS</h3>
+          <span class="preco-destaque">3,50 €</span>
+        </div>
+        <span class="emocao-tag">Felicidade</span>
+        <p>Para celebrar pequenos momentos e trazer alegria ao dia.</p>
+        <span class="estado-escolha">Clica para selecionar</span>
+      </article>
+
+      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
+        <div class="foto-produto"><strong>Foto ALMA</strong></div>
+        <div class="topo-chocolate">
+          <h3 class="nome-chocolate">ALMA</h3>
+          <span class="preco-destaque">3,80 €</span>
+        </div>
+        <span class="emocao-tag">Tranquilidade</span>
+        <p>Pensado para pausas calmas, descanso e serenidade.</p>
+        <span class="estado-escolha">Clica para selecionar</span>
+      </article>
+
+      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
+        <div class="foto-produto"><strong>Foto VICTORIA</strong></div>
+        <div class="topo-chocolate">
+          <h3 class="nome-chocolate">VICTORIA</h3>
+          <span class="preco-destaque">3,60 €</span>
+        </div>
+        <span class="emocao-tag">Coragem</span>
+        <p>Um impulso de confiança para enfrentar novos desafios.</p>
+        <span class="estado-escolha">Clica para selecionar</span>
+      </article>
+
+      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
+        <div class="foto-produto"><strong>Foto AMORA</strong></div>
+        <div class="topo-chocolate">
+          <h3 class="nome-chocolate">AMORA</h3>
+          <span class="preco-destaque">3,70 €</span>
+        </div>
+        <span class="emocao-tag">Amor</span>
+        <p>Ideal para oferecer, partilhar carinho e reforçar laços.</p>
+        <span class="estado-escolha">Clica para selecionar</span>
+      </article>
+
+      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
+        <div class="foto-produto"><strong>Foto VERIS</strong></div>
+        <div class="topo-chocolate">
+          <h3 class="nome-chocolate">VERIS</h3>
+          <span class="preco-destaque">3,50 €</span>
+        </div>
+        <span class="emocao-tag">Esperança</span>
+        <p>Uma nota de otimismo para recomeços com leveza.</p>
+        <span class="estado-escolha">Clica para selecionar</span>
+      </article>
+
+      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
+        <div class="foto-produto"><strong>Foto LUMINI</strong></div>
+        <div class="topo-chocolate">
+          <h3 class="nome-chocolate">LUMINI</h3>
+          <span class="preco-destaque">3,90 €</span>
+        </div>
+        <span class="emocao-tag">Sonhos</span>
+        <p>Criado para estimular ideias, criatividade e novos objetivos.</p>
+        <span class="estado-escolha">Clica para selecionar</span>
+      </article>
+    </div>
+
+    <div class="zona-botao">
+      <button type="button" class="botao-encomendar">Encomendar</button>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>EMOTIA — Chocolate pr'alma</strong> · Um chocolate. Um sentimento.</p>
+  </footer>
+
+  <script>
+    function alternarEscolha(cartao) {
+      cartao.classList.toggle('selecionado');
+      const texto = cartao.querySelector('.estado-escolha');
+      texto.textContent = cartao.classList.contains('selecionado')
+        ? '✓ Selecionado'
+        : 'Clica para selecionar';
+    }
+  </script>
+
+</body>
+</html>
