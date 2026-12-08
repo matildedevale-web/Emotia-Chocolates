@@ -114,7 +114,6 @@
       border-color: var(--caramelo);
     }
 
-    /* Estado quando o utilizador clica para escolher */
     .cartao-chocolate.selecionado {
       background-color: #ead6c3;
       border-color: var(--chocolate-medio);
@@ -124,19 +123,12 @@
 
     .foto-produto {
       width: 100%;
-      min-height: 155px;
-      background: linear-gradient(145deg, #4a2518, #2b160e);
-      color: #f7e9de;
+      height: 175px;
+      object-fit: cover;
       border-radius: 12px;
-      border: 2px dashed var(--caramelo);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 16px;
+      display: block;
+      background-color: var(--chocolate-medio);
       margin-bottom: 14px;
-      font-size: 0.88rem;
     }
 
     .topo-chocolate {
@@ -237,8 +229,8 @@
     </div>
 
     <div class="grelha-colecao">
-      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
-        <div class="foto-produto"><strong>Foto FELICIS</strong></div>
+      <article class="cartao-chocolate" data-nome="FELICIS" data-preco="3,50 €" onclick="alternarEscolha(this)">
+        <img src="fotos/felicidade.jpg" alt="FELICIS — Felicidade" class="foto-produto">
         <div class="topo-chocolate">
           <h3 class="nome-chocolate">FELICIS</h3>
           <span class="preco-destaque">3,50 €</span>
@@ -248,8 +240,8 @@
         <span class="estado-escolha">Clica para selecionar</span>
       </article>
 
-      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
-        <div class="foto-produto"><strong>Foto ALMA</strong></div>
+      <article class="cartao-chocolate" data-nome="ALMA" data-preco="3,80 €" onclick="alternarEscolha(this)">
+        <img src="fotos/tranquilidade.jpeg" alt="ALMA — Tranquilidade" class="foto-produto">
         <div class="topo-chocolate">
           <h3 class="nome-chocolate">ALMA</h3>
           <span class="preco-destaque">3,80 €</span>
@@ -259,8 +251,8 @@
         <span class="estado-escolha">Clica para selecionar</span>
       </article>
 
-      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
-        <div class="foto-produto"><strong>Foto VICTORIA</strong></div>
+      <article class="cartao-chocolate" data-nome="VICTORIA" data-preco="3,60 €" onclick="alternarEscolha(this)">
+        <img src="fotos/victoria.jpeg" alt="VICTORIA — Coragem" class="foto-produto">
         <div class="topo-chocolate">
           <h3 class="nome-chocolate">VICTORIA</h3>
           <span class="preco-destaque">3,60 €</span>
@@ -269,43 +261,10 @@
         <p>Um impulso de confiança para enfrentar novos desafios.</p>
         <span class="estado-escolha">Clica para selecionar</span>
       </article>
-
-      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
-        <div class="foto-produto"><strong>Foto AMORA</strong></div>
-        <div class="topo-chocolate">
-          <h3 class="nome-chocolate">AMORA</h3>
-          <span class="preco-destaque">3,70 €</span>
-        </div>
-        <span class="emocao-tag">Amor</span>
-        <p>Ideal para oferecer, partilhar carinho e reforçar laços.</p>
-        <span class="estado-escolha">Clica para selecionar</span>
-      </article>
-
-      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
-        <div class="foto-produto"><strong>Foto VERIS</strong></div>
-        <div class="topo-chocolate">
-          <h3 class="nome-chocolate">VERIS</h3>
-          <span class="preco-destaque">3,50 €</span>
-        </div>
-        <span class="emocao-tag">Esperança</span>
-        <p>Uma nota de otimismo para recomeços com leveza.</p>
-        <span class="estado-escolha">Clica para selecionar</span>
-      </article>
-
-      <article class="cartao-chocolate" onclick="alternarEscolha(this)">
-        <div class="foto-produto"><strong>Foto LUMINI</strong></div>
-        <div class="topo-chocolate">
-          <h3 class="nome-chocolate">LUMINI</h3>
-          <span class="preco-destaque">3,90 €</span>
-        </div>
-        <span class="emocao-tag">Sonhos</span>
-        <p>Criado para estimular ideias, criatividade e novos objetivos.</p>
-        <span class="estado-escolha">Clica para selecionar</span>
-      </article>
     </div>
 
     <div class="zona-botao">
-      <button type="button" class="botao-encomendar">Encomendar</button>
+      <button type="button" class="botao-encomendar" onclick="enviarEncomendaEmail()">Encomendar</button>
     </div>
   </section>
 
@@ -320,6 +279,22 @@
       texto.textContent = cartao.classList.contains('selecionado')
         ? '✓ Selecionado'
         : 'Clica para selecionar';
+    }
+
+    function enviarEncomendaEmail() {
+      const selecionados = Array.from(document.querySelectorAll('.cartao-chocolate.selecionado'));
+      const destino = 'ola@emotia-chocolates.pt';
+      const assunto = encodeURIComponent('Encomenda EMOTIA');
+
+      let corpoTexto = 'Olá equipa EMOTIA,\n\nGostaria de fazer uma encomenda.\n';
+      if (selecionados.length > 0) {
+        const lista = selecionados
+          .map(c => `- ${c.dataset.nome} (${c.dataset.preco})`)
+          .join('\n');
+        corpoTexto = `Olá equipa EMOTIA,\n\nGostaria de encomendar:\n${lista}\n\nObrigado!`;
+      }
+
+      window.location.href = `mailto:${destino}?subject=${assunto}&body=${encodeURIComponent(corpoTexto)}`;
     }
   </script>
 

@@ -15,6 +15,15 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   background: var(--fundo);
@@ -118,19 +127,26 @@ nav a:hover {
   font-size: 0.95rem;
 }
 
-.btn {
+.btn,
+.btn:visited,
+.caixa a.btn,
+.caixa a.btn:visited {
   display: inline-block;
   background: var(--medio);
-  color: #fff;
+  color: #fffdfb;
   text-decoration: none;
   padding: 12px 22px;
   border-radius: 10px;
   font-weight: 600;
   font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
 }
 
-.btn:hover {
+.btn:hover,
+.caixa a.btn:hover {
   background: var(--escuro);
+  color: #fffdfb;
 }
 
 .foto-capa {
@@ -204,6 +220,47 @@ section {
   color: var(--suave);
   font-size: 0.93rem;
   margin-bottom: 8px;
+}
+
+.caixa a {
+  color: var(--medio);
+}
+
+.caixa a:hover {
+  color: var(--caramelo);
+}
+
+/* Barra discreta de indicações de uso */
+.secao-discreta {
+  margin: 28px auto;
+  scroll-margin-top: 80px;
+}
+
+.caixa-discreta {
+  background: #f0e6dc;
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--caramelo);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.caixa-discreta h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--leite);
+  margin-bottom: 6px;
+}
+
+.caixa-discreta p {
+  color: var(--suave);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin-bottom: 4px;
+}
+
+.caixa-discreta p:last-child {
+  margin-bottom: 0;
 }
 
 .topo-choc {
